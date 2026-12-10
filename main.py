@@ -23,6 +23,12 @@ LETTER = (
 
 
 def main():
+    # Gate guard: the competition refuses entries that are empty, only
+    # whitespace, or over the 700 character cap — fail loudly instead of
+    # writing a losing entry.
+    text = LETTER.strip()
+    if not text or len(LETTER) > 700:
+        raise SystemExit(f"letter violates gate: {len(LETTER)} chars")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LETTER)
